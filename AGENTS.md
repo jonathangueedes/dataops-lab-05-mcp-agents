@@ -9,6 +9,8 @@ Before changing anything, read the umbrella context:
 3. <https://github.com/jonathangueedes/dataops/blob/main/docs/architecture.md>
 4. <https://github.com/jonathangueedes/dataops/blob/main/docs/aws-emulator.md>
 
+5. `SPEC.md` (implementation specification for this lab)
+
 ## Local scope
 
 Expose DataOps tools to a multi-agent system through MCP, with scoped permissions and human approval for writes.
