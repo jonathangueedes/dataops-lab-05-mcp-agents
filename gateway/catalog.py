@@ -104,7 +104,7 @@ TOOL_SPECS: dict[str, dict[str, Any]] = {
         "domain": "git",
         "description": "Read recent commits (read-only).",
         "fn": git_recent_commits,
-        "params": {"repo": str},
+        "params": {"repo": str, "count": int},
     },
 }
 

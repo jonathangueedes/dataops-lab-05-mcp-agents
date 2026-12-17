@@ -35,3 +35,14 @@ def test_audit_log_records_call(tmp_path, monkeypatch):
 def test_unknown_tool_is_denied():
     with pytest.raises(PermissionError):
         server.call_tool("drop_all", {}, audit=False)
+
+
+def test_mcp_tool_schemas_expose_real_parameters():
+    import asyncio
+
+    tools = asyncio.run(server.mcp_server.list_tools())
+    by_name = {tool.name: tool for tool in tools}
+    assert len(by_name) == 15
+    assert "kwargs" not in by_name["git_status"].input_schema["properties"]
+    assert "repo" in by_name["git_status"].input_schema["properties"]
+    assert by_name["aws_list_buckets"].input_schema["properties"] == {}
