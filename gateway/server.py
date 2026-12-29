@@ -25,11 +25,24 @@ def call_tool(
     audit: bool = True,
 ) -> Any:
     args = args or {}
-    policy.check(name, approval_token)
+    try:
+        policy.check(name, approval_token)
+    except PermissionError as exc:
+        if audit:
+            emit(
+                audit_path,
+                name,
+                args,
+                None,
+                approved=False,
+                status="denied",
+                error=str(exc),
+            )
+        raise
     result = TOOL_SPECS[name]["fn"](**args)
     if audit:
         approved = name in WRITE_TOOLS and approval_token == policy.approval_token
-        emit(audit_path, name, args, result, approved)
+        emit(audit_path, name, args, result, approved, status="allowed")
     return result
 
 

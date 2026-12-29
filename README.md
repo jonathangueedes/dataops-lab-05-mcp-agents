@@ -26,17 +26,22 @@ flowchart LR
 ## Quickstart
 
 ```bash
-make test   # gateway tests + agent evaluations
+make test     # gateway tests + agent evaluations (100% offline with stubs)
 make lint
+make console  # interactive local Governance & Audit UI on http://127.0.0.1:8090
 ```
 
-No services are started: the lab runs in-process with offline stubs.
+Optionally point the read-only connectors at the running local labs before `make console`:
+
+```bash
+AIRFLOW_API_URL=http://127.0.0.1:8081 K8S_LIVE_CONTEXT=1 make console
+```
 
 ## Controls
 
-- 15 read-only tools; no write tools exposed.
-- Unknown tools are denied by the gateway allowlist.
-- Every call is recorded in `.runtime/audit.jsonl` with redacted arguments.
+- 15 read-only tools; no write tools exposed (`WRITE_TOOLS` is empty).
+- Unknown tools are denied by the gateway allowlist and still recorded in `.runtime/audit.jsonl` with `status: "denied"`.
+- Every call is recorded in `.runtime/audit.jsonl` with substring-based redaction for sensitive argument keys (`password`, `secret`, `token`, `key`, `credential`).
 - A future write tool requires `MCP_APPROVAL_TOKEN` and an explicit approval argument.
 - No real credentials or customer data.
 
